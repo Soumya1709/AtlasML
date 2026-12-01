@@ -5,6 +5,7 @@ from datetime import datetime, timezone
 
 from backend.agents.base_agent import BaseAgent
 from backend.logger import logger
+from backend.config import ARTIFACT_DIR
 from backend.models.pipeline_state import PipelineState
 
 
@@ -13,7 +14,7 @@ class ReportAgent(BaseAgent):
         state.current_agent = "ReportAgent"
         state.status = "running"
 
-        output_dir = Path("artifacts") / state.experiment_id / "report"
+        output_dir = Path(ARTIFACT_DIR) / state.experiment_id / "report"
         output_dir.mkdir(parents=True, exist_ok=True)
 
         report = {

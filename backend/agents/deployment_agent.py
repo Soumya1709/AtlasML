@@ -4,6 +4,7 @@ from pathlib import Path
 
 from backend.agents.base_agent import BaseAgent
 from backend.logger import logger
+from backend.config import ARTIFACT_DIR
 from backend.models.pipeline_state import PipelineState
 
 
@@ -20,7 +21,7 @@ class DeploymentAgent(BaseAgent):
                 "DeploymentAgent requires best_model or trained_model."
             )
 
-        output_dir = Path("artifacts") / state.experiment_id / "deployment"
+        output_dir = Path(ARTIFACT_DIR) / state.experiment_id / "deployment"
         output_dir.mkdir(parents=True, exist_ok=True)
 
         model_path = output_dir / "model.pkl"

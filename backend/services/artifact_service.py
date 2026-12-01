@@ -4,6 +4,7 @@ from pathlib import Path
 from uuid import uuid4
 
 from sqlalchemy.orm import Session
+from backend.config import ARTIFACT_DIR
 
 from backend.models.artifact import Artifact
 
@@ -65,7 +66,7 @@ def save_json_artifact(
     artifact_type: str,
     data: dict,
 ):
-    artifact_dir = Path("artifacts") / experiment_id
+    artifact_dir = Path(ARTIFACT_DIR) / experiment_id
     artifact_dir.mkdir(
         parents=True,
         exist_ok=True,
@@ -120,7 +121,7 @@ def save_metrics_artifact(
     experiment_id: str,
     metrics: dict,
 ):
-    artifact_dir = Path("artifacts") / experiment_id
+    artifact_dir = Path(ARTIFACT_DIR) / experiment_id
     artifact_dir.mkdir(
         parents=True,
         exist_ok=True,
